@@ -7,7 +7,7 @@ Myriad 的共用核心：决定「她是谁、她能做什么」的规则只写�
 - **`crates/conformance/`**：各端编排同一份规则时都要过的一致性对照。
 - **`shared/`**：这些规则读的契约（她的连接、rig、表演、来源表、群）。
 
-谁在用：[Myriad](https://github.com/Myriad-You/Myriad)（站点，后端直接依赖 crate）、Myriad 的 macOS 原生 App（经 C 入口）。各端都按一个提交钉住本仓库。
+谁在用：[Myriad](https://github.com/AnivataAI/Myriad)（站点，后端直接依赖 crate）、Myriad 的 macOS 原生 App（经 C 入口）。各端都按一个提交钉住本仓库。
 
 说明见 [docs/SHARED_CORE.md](docs/SHARED_CORE.md)，工作规则见 [AGENTS.md](AGENTS.md)。
 
