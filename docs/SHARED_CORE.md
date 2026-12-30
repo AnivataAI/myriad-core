@@ -1,6 +1,6 @@
 # 共用核心（myriad-core-ffi）
 
-本仓库 2026-10-26 带着历史从 [Myriad](https://github.com/Myriad-You/Myriad) 拆出来（原来在它的 `crates/` 和 `shared/` 下，这份说明原来是它的 `docs/development/SHARED_CORE.md`），各端按一个提交钉住本仓库。
+本仓库 2026-10-26 带着历史从 [Myriad](https://github.com/AnivataAI/Myriad) 拆出来（原来在它的 `crates/` 和 `shared/` 下，这份说明原来是它的 `docs/development/SHARED_CORE.md`），各端按一个提交钉住本仓库。
 
 站点以外的平台（目前是 macOS 原生 App）要和站点上的她说同样的话、按同样的规则变心情，所以不各自抄一份规则，而是链接同一份 Rust 代码。`crates/myriad-core-ffi` 把纯规则 crate 包成一个静态库，对外只有一个 JSON 进、JSON 出的 C 入口。
 
@@ -206,7 +206,7 @@ void myriad_core_buf_free(MyriadCoreBuf buf);
 
 ## 她的连接的帧（`link.*`）
 
-「她的连接」的协议定义是 `shared/her_link_contract.json`。现在只有协议 2（2026-10-23 定，2026-11-05 起是唯一的版本）：hello 和 welcome 都写 2，说别的版本的一端直接以 `unsupported_protocol` 关掉，不回退；协议 1 只留在契约的 `history` 里。它让「她的连接」成为每台设备唯一保持的连接，在协议 1 的帧之外加了 `fact`、`hand`、`say`、`lease`、`log`、`peer`、`group`、`chat` 八个帧族（`group` 是心智在电脑上时，服务端把群里的新消息借给它想、再替它把话发到群里；群的日志仍只在服务端。`chat` 一样，借的是聊天软件上的私聊：对方不是伙伴时，电脑不落盘，那段私聊的日志也只在服务端），每一帧都带 `v`（帧格式版本，1 是规范 JSON 文本），不带的拒收。`lease`、`log`、`group`、`chat` 四族流不流，看 welcome 的 `sync`（`on`/`off`，站长开了同步她才是 `on`），不再看协议号：`off` 时两端都不发，收到就回 `sync_off`（契约的 `sync` 块）。结构见 Myriad 的 [ARCHITECTURE.md](https://github.com/Myriad-You/Myriad/blob/preview/docs/development/ARCHITECTURE.md)「Her link and her devices」。
+「她的连接」的协议定义是 `shared/her_link_contract.json`。现在只有协议 2（2026-10-23 定，2026-11-05 起是唯一的版本）：hello 和 welcome 都写 2，说别的版本的一端直接以 `unsupported_protocol` 关掉，不回退；协议 1 只留在契约的 `history` 里。它让「她的连接」成为每台设备唯一保持的连接，在协议 1 的帧之外加了 `fact`、`hand`、`say`、`lease`、`log`、`peer`、`group`、`chat` 八个帧族（`group` 是心智在电脑上时，服务端把群里的新消息借给它想、再替它把话发到群里；群的日志仍只在服务端。`chat` 一样，借的是聊天软件上的私聊：对方不是伙伴时，电脑不落盘，那段私聊的日志也只在服务端），每一帧都带 `v`（帧格式版本，1 是规范 JSON 文本），不带的拒收。`lease`、`log`、`group`、`chat` 四族流不流，看 welcome 的 `sync`（`on`/`off`，站长开了同步她才是 `on`），不再看协议号：`off` 时两端都不发，收到就回 `sync_off`（契约的 `sync` 块）。结构见 Myriad 的 [ARCHITECTURE.md](https://github.com/AnivataAI/Myriad/blob/preview/docs/development/ARCHITECTURE.md)「Her link and her devices」。
 
 `crates/myriad-her-link` 编译时读这份契约，按它判断一帧能不能发、能不能收，规则不会和契约漂移：信封字段、`v`、类型、`seq`／`ack`／`at`、可靠帧必须有 `id` 且符合 `idPattern`、其余帧不能有 `id`、正文的必填和可选字段、`oneOf`（例如 `facts` 和 `sealed` 恰好一个）、`maxItems`、发送方的角色、帧大小，以及密封字段的形状（`{suite, to, keyId, enc, ct}`，套件是契约里的那一个，`enc` 32 字节，`ct` 至少一个标签长）。协议 1 的帧在协议 2 的信封里照旧按它们自己的正文检查。HPKE 的封和开是各端自己的（用各自的钥匙），核心只给 `info`（`myriad-link/2 <t>`）和附加数据（规范 JSON `{from, t, to}`）的写法。
 
@@ -283,7 +283,7 @@ void myriad_core_buf_free(MyriadCoreBuf buf);
 直接依赖 crate，按提交钉住（和站点后端依赖别的 crate 一样）：
 
 ```toml
-myriad-link-child = { git = "https://github.com/Myriad-You/myriad-core", rev = "<钉住的提交>" }
+myriad-link-child = { git = "https://github.com/AnivataAI/myriad-core", rev = "<钉住的提交>" }
 ```
 
 ```rust

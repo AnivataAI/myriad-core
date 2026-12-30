@@ -250,7 +250,7 @@ hello 里的 `capabilities` 是这一端能做什么。主机照它发帧，所�
 
 ## 8. 例子：Android XR
 
-`Myriad-You/myriad-androidxr` 是一个只做第 1 层的端，可以照着看一个外壳长什么样（下面按它的 main `613b959`）：
+`AnivataAI/myriad-androidxr` 是一个只做第 1 层的端，可以照着看一个外壳长什么样（下面按它的 main `613b959`）：
 
 - 依赖：`Cargo.toml` 里按提交钉 `myriad-link-child`，钉的是 `529c98f`。那个提交上会话已经有调用和 stream，但还没有口子（`#129`）和 `link.call_receive`（`#139`）；XR 的能力清单里也没说 `calls`、`streams`，所以这些它都没有接。
 - 能力清单：`crates/myriad-xr-link/src/lib.rs` 的 `XR_CAPABILITIES`，十四项。
